@@ -1,4 +1,9 @@
 
+
+
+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
+
+
 VS code download
 
 https://git-scm.com/downloads
@@ -8,14 +13,66 @@ git --version
 https://www.python.org/downloads/
 
 
+
+
 In Requirements text file: anthropic
 python-dotenv
 
 run in terminal of bldea folder path: notepad .env (ANTHROPIC_API_KEY=your-key-here )
 
-Install and run in terminal:  python chatbot.pypython -m pip install -r requirements.txt
+Install and run in terminal:  python -m pip install -r requirements.txt
 
 then next "python chatbot.py"
+
+
+
+Set-Content .gitignore ".env"
+git config --global user.name "Your Name"
+git config --global user.email "your-email@example.com"
+git add .
+git status
+git commit -m "first commit"
+git push -u origin main
+git credential-manager github login --browser
+
+#demo1: Give me one creative name for a college tech fest. Only the name.
+
+
+#3rd demo: python -m pip install anthropic python-dotenv playwright
+python -m playwright install chromium
+python web_summarizer.py
+
+
+#4 Demo
+
+Setup
+
+1. Make a Gmail App Password. Your normal Gmail password won’t work.
+
+Turn on 2-Step Verification in your Google Account (Security).
+Go to myaccount.google.com/apppasswords, create one named Email Agent, and copy the 16-letter password.
+2. Add two lines to your .env (below your ANTHROPIC_API_KEY line), typed by you:
+
+GMAIL_ADDRESS=yourname@gmail.com
+GMAIL_APP_PASSWORD=abcdabcdabcdabcd
+
+
+zaxdkkbgvyyptxzg
+zaxd kkbg vyyp txzg
+
+Send a mail to rahulshelake24@gmail.com saying the workshop is at 10 AM tomorrow
+
+
+Send a mail to rahul.shelake@hcltech.com saying the workshop is at 10 AM tomorrow
+
+
+#5 Demo:
+Ask a student to email your Gmail from their phone, with a subject like AGENT: what time does the workshop end?
+After about 30 seconds the email appears in your terminal with Claude's draft reply. You type y, and the student gets the answer on their phone. Students usually enjoy this part.
+Then send one without "AGENT" in the subject and show that the agent ignores it. That's a good way to explain trigger conditions.
+Press Ctrl+C to stop it.
+
+
 
 
 
