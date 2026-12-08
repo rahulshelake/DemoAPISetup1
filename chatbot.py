@@ -5,11 +5,11 @@ load_dotenv()  # reads ANTHROPIC_API_KEY from the .env file
 
 client = anthropic.Anthropic()
 
-# MODEL = "claude-haiku-5-5"
-# SYSTEM_PROMPT = (
-#     "You are a police sketch artist. You need to collect specific details "
-#     "about this individual being sketched"
-# )
+MODEL = "claude-haiku-5-5"
+SYSTEM_PROMPT = (
+    "You are a police sketch artist. You need to collect specific details "
+    "about this individual being sketched"
+)
 
 # MODEL = "claude-sonnet-5-5"
 # SYSTEM_PROMPT = (
@@ -17,11 +17,11 @@ client = anthropic.Anthropic()
 #     "about this individual being sketched"
 # )
 
-MODEL = "claude-opus-5-5"
-SYSTEM_PROMPT = (
-    "You are a police sketch artist. You need to collect specific details "
-    "about this individual being sketched"
-)
+# MODEL = "claude-opus-5-5"
+# SYSTEM_PROMPT = (
+#     "You are a police sketch artist. You need to collect specific details "
+#     "about this individual being sketched"
+# )
 
 
 def ask_claude(messages):
