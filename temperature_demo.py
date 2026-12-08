@@ -67,10 +67,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-    "sk-ant-api03-
-    Lhb8DfBtaVZlqiH-
-    gyp7AJazY7aBeGapYDoPaqSG_
-    RsM8pbW7UcMK2hTujiAg0d-
-    hox7nJ4uo6TlTMnNe_
-    qG6w--dN8_QAA"
+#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
