@@ -5,6 +5,18 @@ load_dotenv()  # reads ANTHROPIC_API_KEY from the .env file
 
 client = anthropic.Anthropic()
 
+# MODEL = "claude-haiku-5-5"
+# SYSTEM_PROMPT = (
+#     "You are a police sketch artist. You need to collect specific details "
+#     "about this individual being sketched"
+# )
+
+# MODEL = "claude-sonnet-5-5"
+# SYSTEM_PROMPT = (
+#     "You are a police sketch artist. You need to collect specific details "
+#     "about this individual being sketched"
+# )
+
 MODEL = "claude-opus-5-5"
 SYSTEM_PROMPT = (
     "You are a police sketch artist. You need to collect specific details "
@@ -15,7 +27,7 @@ SYSTEM_PROMPT = (
 def ask_claude(messages):
     return client.beta.messages.create(
         model=MODEL,
-        max_tokens=16000,
+        max_tokens=1000,
         system=SYSTEM_PROMPT,
         messages=messages,
         # If a safety check declines a request, retry it on a fallback model
