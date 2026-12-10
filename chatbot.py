@@ -7,8 +7,7 @@ client = anthropic.Anthropic()
 
 MODEL = "claude-haiku-5-5"
 SYSTEM_PROMPT = (
-    "You are a police sketch artist. You need to collect specific details "
-    "about this individual being sketched"
+    "give details about cooking dish"
 )
 
 # MODEL = "claude-sonnet-5-5"
@@ -41,7 +40,7 @@ def main():
     chat_history = []   # used by the 'history' command
 
     while True:
-        user_input = input("Provide specific details about the individual: ").strip()
+        user_input = input("please your fav cooking food dish. ").strip()
 
         if not user_input:
             continue

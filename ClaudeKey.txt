@@ -1,4 +1,15 @@
-"sk-ant-api03-Lhb8DfBtaVZlqiH-"
-"gyp7AJazY7aBeGapYDoPaqSG_"
-"RsM8pbW7UcMK2hTujiAg0d-"
-"hox7nJ4uo6TlTMnNe_qG6w--dN8_QAA"
+Multi-Agent:
+
+pip install --upgrade anthropic playwright
+playwright install chromium
+
+python form_filler_agent.py
+
+hi im Rahul Shelake, 3rd yr CSE, usn 2BL22CS045, rahulshelake24@gmail.com,
+98450 12345, veg, team ByteBusters, idea: app that finds free classrooms
+END
+
+
+
+Voice Demo:
+pip install --upgrade anthropic SpeechRecognition pyttsx3 sounddevice numpy

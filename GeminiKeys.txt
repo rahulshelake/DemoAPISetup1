@@ -1,0 +1,10 @@
+Gemini free tier: AQ.Ab8RN6J5dmCciaurUk3oHFtM8jWY_QhO6ijU3Gv8ukL1SsKNsg
+
+Gemini Project Name: projects/800194244535
+
+Gemini Project Number: 800194244535
+
+GEMINI_API_KEY=AQ.Ab8RN6J5dmCciaurUk3oHFtM8jWY_QhO6ijU3Gv8ukL1SsKNsg
+
+
+Grok : https://console.x.ai/

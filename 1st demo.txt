@@ -1,9 +1,4 @@
 
-
-
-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
-
-
 VS code download
 
 https://git-scm.com/downloads
@@ -20,7 +15,8 @@ python-dotenv
 
 run in terminal of bldea folder path: notepad .env (ANTHROPIC_API_KEY=your-key-here )
 
-Install and run in terminal:  python -m pip install -r requirements.txt
+Install and run in terminal:  
+python -m pip install -r requirements.txt
 
 then next "python chatbot.py"
 
@@ -36,6 +32,8 @@ git push -u origin main
 git credential-manager github login --browser
 
 #demo1: Give me one creative name for a college tech fest. Only the name.
+
+rewrite code using sonnet model and run
 
 
 #3rd demo: python -m pip install anthropic python-dotenv playwright
@@ -71,6 +69,16 @@ Ask a student to email your Gmail from their phone, with a subject like AGENT: w
 After about 30 seconds the email appears in your terminal with Claude's draft reply. You type y, and the student gets the answer on their phone. Students usually enjoy this part.
 Then send one without "AGENT" in the subject and show that the agent ignores it. That's a good way to explain trigger conditions.
 Press Ctrl+C to stop it.
+
+
+#Demo
+
+image_explainer.py	Sonnet 5.5	Vision: Claude reads photos
+weather_agent.py	Haiku 5.5	Tool use: the AI decides to call a real API
+
+pip install --upgrade anthropic python-dotenv
+
+Ask: "Should I carry an umbrella in Vijayapura tomorrow?"
 
 
 

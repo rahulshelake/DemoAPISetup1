@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BLDEA Hackathon 2026 – Registration (Demo)</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; background: #f2f5fa; margin: 0; padding: 30px; }
+    .card { max-width: 520px; margin: auto; background: #fff; padding: 28px 32px; border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+    h1 { margin: 0 0 4px; font-size: 22px; color: #1a3d7c; }
+    .note { color: #888; font-size: 13px; margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin: 14px 0 5px; font-size: 14px; }
+    input, select, textarea { width: 100%; padding: 9px; border: 1px solid #ccd; border-radius: 6px;
+                              font-size: 14px; box-sizing: border-box; }
+    .radio-row label { display: inline; font-weight: normal; margin-right: 14px; }
+    .radio-row input { width: auto; }
+    button { margin-top: 22px; width: 100%; padding: 12px; background: #1a3d7c; color: #fff; border: 0;
+             border-radius: 6px; font-size: 16px; cursor: pointer; }
+    #done { display: none; text-align: center; }
+    #done pre { text-align: left; background: #f4f6fb; padding: 12px; border-radius: 6px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <form id="form">
+      <h1>BLDEA Hackathon 2026</h1>
+      <div class="note">Demo form for the AI workshop. Nothing is sent anywhere.</div>
+
+      <label for="full_name">Full name</label>
+      <input id="full_name" name="full_name" type="text" required />
+
+      <label for="usn">USN</label>
+      <input id="usn" name="usn" type="text" placeholder="e.g. 2BL22CS045" />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" />
+
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="tel" />
+
+      <label for="branch">Branch</label>
+      <select id="branch" name="branch">
+        <option value="">-- Select --</option>
+        <option>CSE</option>
+        <option>ISE</option>
+        <option>AI&amp;ML</option>
+        <option>ECE</option>
+        <option>EEE</option>
+        <option>Mechanical</option>
+        <option>Civil</option>
+      </select>
+
+      <label for="year">Year of study</label>
+      <select id="year" name="year">
+        <option value="">-- Select --</option>
+        <option>1st year</option>
+        <option>2nd year</option>
+        <option>3rd year</option>
+        <option>4th year</option>
+      </select>
+
+      <label>Food preference</label>
+      <div class="radio-row">
+        <input type="radio" id="food_veg" name="food" value="Veg" /><label for="food_veg">Veg</label>
+        <input type="radio" id="food_nonveg" name="food" value="Non-veg" /><label for="food_nonveg">Non-veg</label>
+      </div>
+
+      <label for="team_name">Team name</label>
+      <input id="team_name" name="team_name" type="text" />
+
+      <label for="idea">Project idea (1–2 lines)</label>
+      <textarea id="idea" name="idea" rows="3"></textarea>
+
+      <button type="submit">Submit registration</button>
+    </form>
+
+    <div id="done">
+      <h1>✅ Registration received!</h1>
+      <p>This is a demo, so the data stays on this page:</p>
+      <pre id="summary"></pre>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("form").addEventListener("submit", (event) => {
+      event.preventDefault(); // demo only: do not send anywhere
+      const data = Object.fromEntries(new FormData(event.target));
+      document.getElementById("summary").textContent = JSON.stringify(data, null, 2);
+      event.target.style.display = "none";
+      document.getElementById("done").style.display = "block";
+    });
+  </script>
+</body>
+</html>
