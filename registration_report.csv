@@ -1,0 +1,5 @@
+﻿Name,Status,Problems
+Ravi Kumar,submitted,
+Sneha Patil,submitted,
+Arjun,needs fixing,"USN is missing (required, format like 2BL22CS045); Email is missing (required, format name@domain.com); Phone is missing (required, must have 10 digits)"
+Fatima Shaikh,needs fixing,Email is incomplete: 'fatima.s@example' is missing a domain extension (expected name@domain.com)

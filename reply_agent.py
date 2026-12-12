@@ -26,6 +26,7 @@ client = anthropic.Anthropic()
 MODEL = "claude-haiku-5-5"  # fast, low-cost model: good for short email replies
 KEYWORD = "BLDEAAgent"  # only emails with this word in the subject get a reply
 CHECK_EVERY = 30    # seconds between inbox checks
+ALLOW_SELF_TEST = True  # True: you can test by emailing yourself. False: only other people get replies.
 
 SYSTEM_PROMPT = (
     "You are a friendly email reply agent, built as a demo at an AI workshop. "
@@ -54,11 +55,16 @@ def get_text(msg):
     return ""
 
 
-def should_skip(sender):
-    """Never reply to yourself or to automatic senders (avoids reply loops)."""
+def should_skip(msg, sender, subject):
+    """Avoid reply loops: never answer the agent's own replies or automatic senders."""
     sender = sender.lower()
-    return (sender == (GMAIL_ADDRESS or "").lower()
-            or any(word in sender for word in ["noreply", "no-reply", "mailer-daemon"]))
+    if msg.get("X-Sent-By") == "BLDEAAgent":  # a reply this agent sent
+        return True
+    if any(word in sender for word in ["noreply", "no-reply", "mailer-daemon"]):
+        return True
+    if sender == (GMAIL_ADDRESS or "").lower():  # an email you sent to yourself
+        return not ALLOW_SELF_TEST or subject.lower().startswith("re:")
+    return False
 
 
 def draft_reply(sender, subject, body):
@@ -87,6 +93,7 @@ def send_reply(to, subject, body, message_id):
     if message_id:
         reply["In-Reply-To"] = message_id
         reply["References"] = message_id
+    reply["X-Sent-By"] = "BLDEAAgent"  # hidden tag so the agent never answers its own reply
     reply.set_content(body)
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
         smtp.login(GMAIL_ADDRESS, GMAIL_APP_PASSWORD)
@@ -97,7 +104,7 @@ def handle(msg):
     """The agent's job for one new email: read, think, ask you, act."""
     sender = parseaddr(msg.get("From", ""))[1]
     subject = decode(msg.get("Subject"))
-    if should_skip(sender):
+    if should_skip(msg, sender, subject):
         print(f"Skipped email from {sender}")
         return
 
@@ -138,13 +145,17 @@ def check_inbox(start_uid, handled):
     """Trigger: look for NEW emails (arrived after start) with the keyword in the subject."""
     with connect() as imap:
         imap.select("INBOX", readonly=True)  # read-only: we never change your inbox
+        # Gmail's search ignores capitals: BLDEAAgent, bldeaagent and BLDEAAGENT all match
         _, data = imap.uid("search", None, f"UID {start_uid}:*", "SUBJECT", KEYWORD)
         for uid in data[0].split():
             if int(uid) < start_uid or uid in handled:
                 continue  # an old email, or one we already handled
             handled.add(uid)
             _, parts = imap.uid("fetch", uid, "(BODY.PEEK[])")
-            handle(email.message_from_bytes(parts[0][1]))
+            msg = email.message_from_bytes(parts[0][1])
+            if KEYWORD.lower() not in decode(msg.get("Subject")).lower():  # small or capital
+                continue
+            handle(msg)
 
 
 def main():

@@ -10,6 +10,31 @@ hi im Rahul Shelake, 3rd yr CSE, usn 2BL22CS045, rahulshelake24@gmail.com,
 END
 
 
+pip install --upgrade anthropic playwright
+python -m playwright install chromium
+
+
 
 Voice Demo:
 pip install --upgrade anthropic SpeechRecognition pyttsx3 sounddevice numpy
+
+
+#5 day Demo
+pip install --upgrade anthropic python-dotenv playwright openpyxl
+
+playwright install chromium
+
+python excel_form_team.py students.xlsx
+python excel_form_team.py students.csv
+
+
+next:
+
+python voice_form_agent.py
+
+It needs these files in the same folder: voice_assistant.py, excel_form_team.py, multi_agent_form_team.py, form_filler_agent.py, registration_form.html, students.xlsx, students.csv and your .env.
+
+
+pip install --upgrade anthropic opencv-python SpeechRecognition pyttsx3 sounddevice numpy
+
+pip install opencv-python
